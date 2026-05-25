@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #3c2b23;
+  background: #fff8f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(176, 137, 104, 0.34);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8;
+  }
+
+  .soft-card {
+    @apply rounded-lg border border-bakery-biscuit/70 bg-white/80 shadow-soft backdrop-blur;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-bakery-espresso;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-bakery-biscuit bg-bakery-cream px-3 py-2.5 text-sm text-bakery-ink transition placeholder:text-bakery-cocoa/50 focus:border-bakery-cocoa focus:bg-white;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-bakery-cocoa px-4 py-2.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-bakery-espresso active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-bakery-biscuit bg-white/85 px-4 py-2.5 text-sm font-bold text-bakery-espresso transition hover:-translate-y-0.5 hover:border-bakery-cocoa hover:bg-bakery-cream active:translate-y-0;
+  }
+
+  .ghost-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-bakery-espresso transition hover:bg-bakery-milk;
+  }
+
+  .icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-bakery-biscuit bg-white text-bakery-espresso transition hover:-translate-y-0.5 hover:border-bakery-cocoa hover:bg-bakery-cream;
+  }
+}
+
+.dark {
+  color: #fff8f1;
+  background: #2d211c;
+}
+
+.dark .soft-card {
+  border-color: rgba(216, 176, 140, 0.28);
+  background: rgba(60, 43, 35, 0.84);
+}
+
+.dark .field-label,
+.dark .ghost-button,
+.dark .secondary-button,
+.dark .icon-button {
+  color: #fff8f1;
+}
+
+.dark .field-input {
+  border-color: rgba(216, 176, 140, 0.32);
+  background: rgba(45, 33, 28, 0.8);
+  color: #fff8f1;
+}
+
+.dark .secondary-button,
+.dark .icon-button {
+  border-color: rgba(216, 176, 140, 0.32);
+  background: rgba(45, 33, 28, 0.82);
+}
